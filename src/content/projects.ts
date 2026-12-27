@@ -200,7 +200,7 @@ export const projects: Project[] = [
     architecture: [
       "Strict Repository, then Service, then API. The layering is designed so that a Phase 2 migration to real Solidity contracts touches only the repository layer. It is enforced by self-audit, which caught three real boundary violations.",
       "The hash pool. A live investor pitch cannot depend on network latency, so the demo sends no transactions of its own. A script copies existing transaction hashes from recent blocks on Polygon Amoy, a public test network, and keeps 20 ready. Each demo action shows one of them as an example of what a record would look like.",
-      "All currency is BigInt paise, never floats. Distribution is gross, minus a 9% management fee, minus 10% TDS. BUG-006 was a missing fee deduction that would have overpaid every investor. It was caught before it ran live.",
+      "Stored amounts are whole paise in BigInt, never decimals. Distribution is gross, minus a 9% management fee, minus 10% TDS. BUG-006 was a missing fee deduction that would have overpaid every investor. It was caught before it ran live.",
     ],
     decisions: [
       {
@@ -208,8 +208,8 @@ export const projects: Project[] = [
         body: "An earlier script sent its own test transactions. The current one copies existing hashes, so setup needs no wallet or fees. The trade-off is that each link opens a real but unrelated transaction. It shows the format of a record and proves nothing about the action beside it.",
       },
       {
-        title: "Integer minor units everywhere",
-        body: "Money is never a float. Fees and tax are computed on BigInt paise so rounding cannot leak value between investors.",
+        title: "Money stored as whole paise",
+        body: "Every stored amount is a whole number of paise, so a saved balance never carries a fraction. The 9% fee and 10% tax are worked out with ordinary decimal maths, then rounded to the nearest paisa. Doing that step in whole paise too would be the next improvement.",
       },
       {
         title: "Layer boundaries are audited, not assumed",

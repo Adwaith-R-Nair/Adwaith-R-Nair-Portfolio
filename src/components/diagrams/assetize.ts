@@ -4,12 +4,12 @@ export const assetize: DiagramSpec = {
   w: 900,
   h: 440,
   title:
-    "Assetize: strict layering, API to service to repository, so that moving from the demo's example Polygon Amoy hashes to real contracts touches only the repository layer. Money is BigInt paise at every layer.",
+    "Assetize: strict layering, API to service to repository, so that moving from the demo's example Polygon Amoy hashes to real contracts touches only the repository layer. Amounts are stored as whole paise.",
   regions: [{ x: 40, y: 260, w: 520, h: 140, label: "Repository boundary" }],
   nodes: [
     { id: "ui", x: 40, y: 40, w: 200, h: 56, label: "Next.js 16 UI", sub: "investor demo, seeded data", tone: "muted" },
     { id: "api", x: 40, y: 130, w: 200, h: 56, label: "API routes", sub: "about 24, Zod at the edge" },
-    { id: "svc", x: 350, y: 130, w: 200, h: 56, label: "Services", sub: "6, math in BigInt paise" },
+    { id: "svc", x: 350, y: 130, w: 200, h: 56, label: "Services", sub: "6, rounded to whole paise" },
     { id: "repo", x: 80, y: 290, w: 220, h: 76, label: "Repositories", sub: "7 interfaces, 7 implementations" },
     { id: "db", x: 340, y: 290, w: 200, h: 76, label: "Supabase Postgres", sub: "Prisma 7, 16 models" },
     { id: "pool", x: 660, y: 120, w: 200, h: 76, label: "Hash pool", sub: "20 example hashes", tone: "accent" },

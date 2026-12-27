@@ -218,7 +218,7 @@ export const projects: Project[] = [
     ],
     proof: [
       { label: "Boundary violations caught before merge", value: "3" },
-      { label: "Bugs logged and fixed", value: "14" },
+      { label: "Bugs logged and fixed", value: "15" },
       { label: "Overpayment bug caught before it ran live", value: "BUG-006" },
     ],
     bugs: [

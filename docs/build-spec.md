@@ -222,7 +222,7 @@ Attribution lines are **binding**. Do not widen any of them.
 
 ### Assetize · tokenized fractional real estate
 - **Repo:** github.com/Adwaith-R-Nair/Assetize-v0 · built solo at SupeAI
-- **Scale:** 58 commits, 16 Prisma models, ~24 API routes, 7 repository interfaces + 7 implementations, 6 services, 14 logged bugs, ~3,900 lines of self-authored documentation, 34 user stories.
+- **Scale:** 58 commits, 16 Prisma models, ~24 API routes, 7 repository interfaces + 7 implementations, 6 services, 15 logged bugs, ~3,900 lines of self-authored documentation, 34 user stories.
 - **Stack:** Next.js 16, TypeScript strict, Tailwind + shadcn/ui, Framer Motion, Supabase Postgres, Prisma 7, Polygon Amoy via ethers.js, Supabase Realtime, @react-pdf/renderer, Recharts, Zod, Vercel + GitHub Actions.
 - **Architecture:** strict Repository → Service → API, designed so a Phase 2 migration to real Solidity contracts touches only the repository layer. Enforced by self-audit, which caught three real boundary violations.
 - **Signature decision, the hash pool:** a live investor pitch cannot depend on network latency, so the demo sends no transactions of its own. A script copies existing hashes from recent Polygon Amoy blocks and keeps 20 ready. Each link opens a real but unrelated transaction. Say they are examples, never proof of the action.

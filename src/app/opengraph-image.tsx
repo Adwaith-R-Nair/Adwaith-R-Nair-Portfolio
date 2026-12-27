@@ -14,7 +14,7 @@ export default async function Image() {
       eyebrow={identity.name}
       title="I build systems that"
       titleEm="have to be trusted."
-      body="Praman governs autonomous agents spending real money. Honora proves legal evidence was never altered. AegisAI decides when an AI may act alone. Assetize makes property records verifiable."
+      body="Praman governs autonomous agents spending real money. Honora proves legal evidence was never altered. AegisAI decides when an AI may act alone. Assetize explores property records anyone could check."
       footLeft="Blockchain and GenAI engineer"
       footRight="Praman, Honora, AegisAI, Assetize"
     />,

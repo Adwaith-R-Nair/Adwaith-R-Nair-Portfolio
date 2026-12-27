@@ -225,7 +225,7 @@ Attribution lines are **binding**. Do not widen any of them.
 - **Scale:** 58 commits, 16 Prisma models, ~24 API routes, 7 repository interfaces + 7 implementations, 6 services, 14 logged bugs, ~3,900 lines of self-authored documentation, 34 user stories.
 - **Stack:** Next.js 16, TypeScript strict, Tailwind + shadcn/ui, Framer Motion, Supabase Postgres, Prisma 7, Polygon Amoy via ethers.js, Supabase Realtime, @react-pdf/renderer, Recharts, Zod, Vercel + GitHub Actions.
 - **Architecture:** strict Repository → Service → API, designed so a Phase 2 migration to real Solidity contracts touches only the repository layer. Enforced by self-audit, which caught three real boundary violations.
-- **Signature decision, the hash pool:** a live investor pitch cannot depend on network latency, but faking hashes destroys the credibility. So ~50 real transactions are pre-submitted to Polygon Amoy and 20 unused hashes pooled; every demo action draws a real, explorable hash instantly. Explain the trade-off, do not just say "blockchain".
+- **Signature decision, the hash pool:** a live investor pitch cannot depend on network latency, so the demo sends no transactions of its own. A script copies existing hashes from recent Polygon Amoy blocks and keeps 20 ready. Each link opens a real but unrelated transaction. Say they are examples, never proof of the action.
 - **Money correctness:** all currency as BigInt paise, never floats. Distribution is gross − 9% management fee − 10% TDS. BUG-006 was a missing fee deduction that would have overpaid every investor; caught before it ran live.
 - **Honest scope:** Phase 1 investor demo. Seeded mock data, no real KYC, no real payments, no deployed contracts. Frame as scope discipline with a documented Phase 2, not as a gap.
 
@@ -246,7 +246,7 @@ Praman ── Honora      hash-chained append-only integrity
 Praman ── AegisAI     deciding when an agent may act alone
 Praman ── Nexus       agentic tool-use loop design
 Praman ── Assetize    money correctness as integer minor units
-Honora ── Assetize    on-chain records as independent audit trail
+Honora ── Assetize    using a public chain as an audit trail
 AegisAI ─ Nexus       human-in-the-loop before a consequential action
 Nexus ── Zyra         running local models as a runtime
 ```

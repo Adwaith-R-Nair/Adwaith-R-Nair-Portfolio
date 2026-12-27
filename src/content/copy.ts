@@ -6,7 +6,7 @@ export const copy = {
   thesis: {
     heading: ["I build systems that ", "have to be trusted", "."],
     body:
-      "Four systems, one question: how do you prove a machine did the right thing? Praman governs autonomous agents spending real money. Honora proves legal evidence was never altered. AegisAI decides when an AI may act alone and when a human must sign off. Assetize makes property ownership records independently verifiable.",
+      "Four systems, one question: how do you prove a machine did the right thing? Praman governs autonomous agents spending real money. Honora proves legal evidence was never altered. AegisAI decides when an AI may act alone and when a human must sign off. Assetize shows how property ownership records could be checked independently.",
   },
   graph: {
     eyebrow: "Selected work",

@@ -188,24 +188,24 @@ export const projects: Project[] = [
     status: "demo",
     flagship: true,
     owned:
-      "Everything. Solo build at SupeAI: data model, repository and service layers, API, on-chain integration, documentation and the bug log.",
+      "Everything. Solo build at SupeAI: data model, repository and service layers, API, test network integration, documentation and the bug log.",
     repo: "https://github.com/Adwaith-R-Nair/Assetize-v0",
     context: "Built solo at SupeAI",
     period: "2025 to 2026",
     summary:
-      "A Phase 1 investor demo of fractional property ownership where every demo action produces a real, explorable transaction hash.",
+      "A Phase 1 investor demo of fractional property ownership, from share allotment to rental payouts, votes and transfers. Blockchain records are shown with example transactions.",
     headline: { label: "Boundary violations caught by self-audit", value: "3" },
     problem:
       "Fractional ownership of property only works if the record of who owns what can be checked by someone other than the platform. Assetize is the Phase 1 investor demo of that record, built so that the later move to real contracts touches one layer.",
     architecture: [
       "Strict Repository, then Service, then API. The layering is designed so that a Phase 2 migration to real Solidity contracts touches only the repository layer. It is enforced by self-audit, which caught three real boundary violations.",
-      "The hash pool. A live investor pitch cannot depend on network latency, but faking hashes destroys the credibility the demo exists to build. So about 50 real transactions are pre-submitted to Polygon Amoy and 20 unused hashes are pooled. Every demo action draws a real, explorable hash instantly.",
+      "The hash pool. A live investor pitch cannot depend on network latency, so the demo sends no transactions of its own. A script copies existing transaction hashes from recent blocks on Polygon Amoy, a public test network, and keeps 20 ready. Each demo action shows one of them as an example of what a record would look like.",
       "All currency is BigInt paise, never floats. Distribution is gross, minus a 9% management fee, minus 10% TDS. BUG-006 was a missing fee deduction that would have overpaid every investor. It was caught before it ran live.",
     ],
     decisions: [
       {
-        title: "Real hashes, drawn from a pool",
-        body: "The trade-off is explicit: the hashes are real and explorable, but they were not produced by the action that displays them. That is stated in the demo rather than hidden.",
+        title: "Example hashes instead of live transactions",
+        body: "An earlier script sent its own test transactions. The current one copies existing hashes, so setup needs no wallet or fees. The trade-off is that each link opens a real but unrelated transaction. It shows the format of a record and proves nothing about the action beside it.",
       },
       {
         title: "Integer minor units everywhere",
@@ -230,6 +230,7 @@ export const projects: Project[] = [
     limits: [
       "Phase 1 investor demo with a documented Phase 2.",
       "Seeded mock data. No real KYC. No real payments. No deployed contracts.",
+      "Blockchain links are placeholders. They open unrelated test network transactions.",
     ],
     scale: [
       { label: "Commits", value: "58" },
